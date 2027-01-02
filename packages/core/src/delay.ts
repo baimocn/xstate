@@ -75,9 +75,10 @@ export function parseDurationToMilliseconds(
     const ms = parseInt(msMatch[1], 10);
     return Number.isFinite(ms) ? ms : undefined;
   }
-  const secMatch = /^(\d*)(\.?)(\d*)s$/i.exec(s);
-  if (secMatch && (secMatch[1] || secMatch[3])) {
-    const ms = toMilliseconds(s.slice(0, -1), 1e3);
+  const secMatch = /^(\d+(?:\.\d*)?|\.\d+)s$/i.exec(s);
+  if (secMatch) {
+    // Scale the decimal before converting to a number so 1.001s is exactly 1001ms.
+    const ms = Number(`${secMatch[1]}e3`);
     return Number.isFinite(ms) ? ms : undefined;
   }
   const iso =
